@@ -4,16 +4,63 @@
     xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
-    xmlns:local="using:Camera_Reducer.Pages"
+    xmlns:local="using:CommunityToolkit.WinUI.Controls"
+    xmlns:controls="using:CommunityToolkit.WinUI.Controls"
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:ui="using:CommunityToolkit.WinUI"
     mc:Ignorable="d">
 
-    <Grid Padding="24,16,24,16" RowSpacing="24">
-        <Grid.RowDefinitions>
-            <RowDefinition Height="Auto" />
-            <RowDefinition Height="*" />
-        </Grid.RowDefinitions>
-        <TextBlock Style="{StaticResource TitleTextBlockStyle}" Text="Home" />
-        <TextBlock Grid.Row="1" Text="This is the Home page" />
-    </Grid>
+    <StackPanel Padding="24,16,24,16">
+        <Grid RowSpacing="24">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="*" />
+            </Grid.RowDefinitions>
+            <TextBlock Style="{StaticResource TitleTextBlockStyle}" Text="Home" />
+            <TextBlock x:Name="HomePageTextBlock" Grid.Row="1" Text="This is the Home page" />
+        </Grid>
+
+        <TextBlock Margin="0,10,0,5" Style="{StaticResource BodyStrongTextBlockStyle}">Live Output Settings</TextBlock>
+        <!--Default Options Toggle-->
+        <local:SettingsCard x:Name="settingsCard"
+           Header="Use Default Options"
+           Description="Use the default camera settings that were selected in settings menu."
+           >
+            <StackPanel>
+                <ToggleSwitch AutomationProperties.Name="simple ToggleSwitch" x:Name="DefaultOptionsToggle" Toggled="DefaultOptionsToggle_Toggled"/>
+            </StackPanel>
+        </local:SettingsCard>
+
+        <!--Custom Resolution Toggle-->
+        <local:SettingsCard x:Name="settingsCard1"
+           Header="Use Custom Resolution Values"
+           Description="Use Custom Resolution Values"
+           >
+            <StackPanel>
+                <ToggleSwitch AutomationProperties.Name="simple ToggleSwitch" x:Name="CustomResolutionToggle" Toggled="CustomResolutionToggle_Toggled"/>
+            </StackPanel>
+        </local:SettingsCard>
+
+        <!--Camera Resolution-->
+        <local:SettingsCard x:Name="settingsCard2"
+           Header="Camera Resolution"
+           Description="Select the Active Resolution of the Camera Output."
+           HeaderIcon="{ui:FontIcon Glyph=&#xE722;}">
+            <StackPanel>
+                <Slider x:Name="ResolutionSlider" Width="200" Minimum="1" Maximum="4" StepFrequency="1" SmallChange="1" />
+            </StackPanel>
+        </local:SettingsCard>
+
+        <!--Camera Framerate-->
+        <local:SettingsCard x:Name="settingsCard3"
+           Header="Camera Framerate"
+           Description="Select the Active Framerate of the Camera Output."
+           HeaderIcon="{ui:FontIcon Glyph=&#xEA79;}">
+            <StackPanel>
+                <Slider x:Name="FramerateSlider" Width="200" Minimum="1" Maximum="60" StepFrequency="1" SmallChange="1" />
+            </StackPanel>
+        </local:SettingsCard>
+
+        <Button Margin="0,12,0,0" x:Name="ToggleCameraButton" Content="Start Camera" Click="ToggleCameraButton_Click" />
+    </StackPanel>
 </Page>

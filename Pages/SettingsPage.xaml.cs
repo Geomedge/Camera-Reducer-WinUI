@@ -1,6 +1,8 @@
+using CommunityToolkit.WinUI.Controls;
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
 using Windows.ApplicationModel;
+using Windows.Devices.Enumeration;
 using Windows.Storage;
 using Windows.System;
 
@@ -12,20 +14,35 @@ namespace Camera_Reducer.Pages
         {
             InitializeComponent();
             VersionTextBlock.Text = GetAppVersion();
+            this.Loaded += SettingsPage_Loaded;
         }
+
+        private async void SettingsPage_Loaded(object sender, RoutedEventArgs e)
+        {
+            this.Loaded -= SettingsPage_Loaded;
+            await PopulateCameraCard();
+        }
+
 
         public class SettingData
         {
             private readonly ApplicationDataContainer _local = ApplicationData.Current.LocalSettings;
             // Default Values
+            private const int DefaultCamera = 0;
+            private const string DefaultCameraID = "";
+            private const string DefaultCameraName = "No Camera Selected";
             private const int DefaultBaseResolution = 0; // 0 = 1280x720, 1 = 1920x1080, 2 = 2560x1440, 3 = 3840x2160
-            private const int DefaultCameraResolution = 1; // 0 = 1280x720, 1 = 1920x1080, 2 = 2560x1440, 3 = 3840x2160
+            private const int DefaultCameraResolution = 1; // 0 = 128x72, 1 = 192x108, 2 = 256x144, 3 = 384x216
             private const int DefaultFramerate = 30;
 
             // Publically Readable Values
+            public int Camera { get; private set; }
+            public string CameraID { get; private set; } = string.Empty;
+            public string CameraName { get; private set; } = string.Empty;
             public int BaseResolution { get; private set; }
             public int CameraResolution { get; private set; }
             public int Framerate { get; private set; }
+
 
             // Global Access
             public static SettingData Current { get; } = new SettingData();
@@ -37,21 +54,28 @@ namespace Camera_Reducer.Pages
                 BaseResolution = _local.Values["BaseResolution"] as int? ?? DefaultBaseResolution;
                 CameraResolution = _local.Values["CameraResolution"] as int? ?? DefaultCameraResolution;
                 Framerate = _local.Values["Framerate"] as int? ?? DefaultFramerate;
+                Camera = _local.Values["Camera"] as int? ?? DefaultCamera;
+                CameraID = _local.Values["CameraID"] as string ?? DefaultCameraID;
+                CameraName = _local.Values["CameraName"] as string ?? DefaultCameraName;
             }
 
             //Save Updated Values
-            public void Update(string key, int value)
+            public void Update(string key, object value)
             {
                 _local.Values[key] = value;
 
                 switch (key)
                 {
+                    case "Camera":
+                        Camera = (int)value; break;
+                    case "CameraName":
+                        CameraName = (string)value; break;
                     case "BaseResolution":
-                        BaseResolution = value; break;
+                        BaseResolution = (int)value; break;
                     case "CameraResolution":
-                        CameraResolution = value; break;
+                        CameraResolution = (int)value; break;
                     case "Framerate":
-                        Framerate = value; break;
+                        Framerate = (int)value; break;
                 }
             }
         }
@@ -61,6 +85,71 @@ namespace Camera_Reducer.Pages
             BaseResolutionCombo.SelectedIndex = SettingData.Current.BaseResolution;
             CameraResolutionCombo.SelectedIndex = SettingData.Current.CameraResolution;
             FramerateSlider.Value = SettingData.Current.Framerate;
+        }
+
+
+        //Camera Selection
+        private async Task PopulateCameraCard()
+        {
+            CameraDropdownCard.Items.Clear();
+            DeviceInformationCollection cameras = await DeviceInformation.FindAllAsync(DeviceClass.VideoCapture);
+
+            if (cameras.Count == 0)
+            {
+                var emptyCard = new SettingsCard
+                {
+                    Header = "No cameras detected"
+                };
+                CameraDropdownCard.Items.Add(emptyCard);
+                return;
+            }
+
+            string savedCameraId = SettingData.Current.CameraID;
+
+            for (int i = 0; i < cameras.Count; i++)
+            {
+                DeviceInformation camera = cameras[i];
+                var radioButton = new RadioButton
+                {
+                    GroupName = "DefaultCameraGroup",
+                    Tag = (camera, i),
+                    IsChecked = camera.Id == savedCameraId
+                };
+
+                radioButton.Checked += CameraRadioButton_Checked;
+
+                var cameraCard = new SettingsCard
+                {
+                    Header = camera.Name,
+                    Description = camera.IsEnabled ? "Available" : "Disabled",
+                    Tag = (Id: camera, Index: i),
+                    Content = radioButton
+                };
+
+                CameraDropdownCard.Items.Add(cameraCard);
+
+                if (radioButton.IsChecked == true)
+                {
+                    SettingData.Current.Update("Camera", i);
+                    SettingData.Current.Update("CameraName", camera.Name);
+                    CameraDropdownCard.Description = $"Selected: {camera.Name}";
+                }
+            }
+
+        }
+
+        private void CameraRadioButton_Checked(object sender, RoutedEventArgs e)
+        {
+            if (sender is RadioButton rb && rb.Tag is (DeviceInformation camera, int index))
+            {
+                // Save the selection
+                SettingData.Current.Update("Camera", index);
+                SettingData.Current.Update("CameraID", camera.Id);
+                SettingData.Current.Update("CameraName", camera.Name);
+
+                // Update the main header description
+                CameraDropdownCard.Description = $"Selected: {camera.Name}";
+            }
         }
 
 
@@ -94,16 +183,16 @@ namespace Camera_Reducer.Pages
             {
                 switch (selectedBaseResolution)
                 {
-                    case "1280x720":
+                    case "128x72":
                         SettingData.Current.Update("CameraResolution", 0);
                         break;
-                    case "1920x1080":
+                    case "192x108":
                         SettingData.Current.Update("CameraResolution", 1);
                         break;
-                    case "2560x1440":
+                    case "256x144":
                         SettingData.Current.Update("CameraResolution", 2);
                         break;
-                    case "3840x2160":
+                    case "384x216":
                         SettingData.Current.Update("CameraResolution", 3);
                         break;
                 }

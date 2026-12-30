@@ -28,14 +28,14 @@
             VerticalAlignment="Top"
             Header="Default Camera"
             Description="Select Dropdown to Select Default Camera"
-            HeaderIcon="{ui:FontIcon Glyph=&#xE701;}">
-            
+            HeaderIcon="{ui:FontIcon Glyph=&#xE714;}">
+
             <local:SettingsExpander.Items>
-                <local:SettingsCard Header="Select Default Camera">
+                
+                <local:SettingsCard Header="">
                 </local:SettingsCard>
 
-                <local:SettingsCard Header="{}">
-                    <TextBox PlaceholderText="" Width="300"/>
+                <local:SettingsCard Header="">
                 </local:SettingsCard>
 
             </local:SettingsExpander.Items>
