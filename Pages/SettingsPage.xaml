@@ -4,8 +4,10 @@
     xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
-    xmlns:local="using:Camera_Reducer.Pages"
+    xmlns:local="using:CommunityToolkit.WinUI.Controls"
+    xmlns:controls="using:CommunityToolkit.WinUI.Controls"
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:ui="using:CommunityToolkit.WinUI"
     mc:Ignorable="d">
 
     <StackPanel Padding="24,16,24,16">
@@ -15,10 +17,77 @@
                 <RowDefinition Height="*" />
             </Grid.RowDefinitions>
             <TextBlock Style="{StaticResource TitleTextBlockStyle}" Text="Settings" />
-            <TextBlock Grid.Row="1" Text="This is the Settings page" />
         </Grid>
+
+        <!--Appearance & Behaviour Panel-->
+        <TextBlock Margin="0,10,0,5" Style="{StaticResource BodyStrongTextBlockStyle}">Appearance &amp; Behaviour</TextBlock>
         
-        
-        
+        <!--Default Base Resolution-->
+        <local:SettingsCard x:Name="settingsCard"
+           Header="Default Base Resolution"
+           Description="Select the Default Resolution of the Base Window."
+           HeaderIcon="{ui:FontIcon Glyph=&#xE799;}">
+            <StackPanel>
+                <ComboBox SelectedIndex="0" SelectionChanged="ComboBoxBaseResolution_SelectionChanged" Width="150">
+                    <ComboBoxItem x:Name="Res720p">1280x720</ComboBoxItem>
+                    <ComboBoxItem x:Name="Res1080p">1920x1080</ComboBoxItem>
+                    <ComboBoxItem x:Name="Res1440p">2560x1440</ComboBoxItem>
+                    <ComboBoxItem x:Name="Res2160p">3840x2160</ComboBoxItem>
+                </ComboBox>
+            </StackPanel>
+        </local:SettingsCard>
+
+        <!--Default Camera Resolution-->
+        <local:SettingsCard x:Name="settingsCard2"
+           Header="Default Camera Resolution"
+           Description="Select the Default Resolution of the Camera Output."
+           HeaderIcon="{ui:FontIcon Glyph=&#xE722;}">
+            <StackPanel>
+                <ComboBox SelectedIndex="0" SelectionChanged="ComboBoxBaseResolution_SelectionChanged" Width="150">
+                    <ComboBoxItem x:Name="Res720p2">1280x720</ComboBoxItem>
+                    <ComboBoxItem x:Name="Res1080p2">1920x1080</ComboBoxItem>
+                    <ComboBoxItem x:Name="Res1440p2">2560x1440</ComboBoxItem>
+                    <ComboBoxItem x:Name="Res2160p2">3840x2160</ComboBoxItem>
+                </ComboBox>
+            </StackPanel>
+        </local:SettingsCard>
+
+        <!--Default Camera Resolution-->
+        <local:SettingsCard x:Name="settingsCard3"
+           Header="Default Camera Framerate"
+           Description="Select the Default Framerate of the Camera Output."
+           HeaderIcon="{ui:FontIcon Glyph=&#xEA79;}">
+            <StackPanel>
+                <Slider Width="200" Minimum="1" Maximum="60" StepFrequency="1" SmallChange="1" Value="100" />
+            </StackPanel>
+        </local:SettingsCard>
+
+
+        <!--ABOUT Panel-->
+        <StackPanel>
+            <TextBlock Margin="0,10,0,5" Style="{StaticResource BodyStrongTextBlockStyle}">About</TextBlock>
+            <local:SettingsExpander x:Name="AboutExpander"
+        VerticalAlignment="Top"
+        Description="© 2027 Geomedge. All rights reserved."
+        Header="Camera Reducer By Geomedge">
+        <TextBlock Grid.Column="1"
+                   Name="VersionTextBlock"
+                   Opacity="0.7"
+                   VerticalAlignment="Center"
+                   Style="{StaticResource BodyTextBlockStyle}" />
+                   <local:SettingsExpander.Items>
+
+                    <local:SettingsCard ActionIcon="{ui:FontIcon Glyph=&#xE8A7;}"
+               ActionIconToolTip="Open in new window"
+               Click="OpenIssueLink_Click"
+               Header="Report a bug or request a feature"
+               IsClickEnabled="True"
+               />
+
+                </local:SettingsExpander.Items>
+            </local:SettingsExpander>
+        </StackPanel>
+
+
     </StackPanel>
 </Page>
