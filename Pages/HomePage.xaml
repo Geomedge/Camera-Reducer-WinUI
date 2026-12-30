@@ -42,12 +42,22 @@
         </local:SettingsCard>
 
         <!--Camera Resolution-->
-        <local:SettingsCard x:Name="settingsCard2"
+        <local:SettingsCard x:Name="BasicResolutionCard"
            Header="Camera Resolution"
            Description="Select the Active Resolution of the Camera Output."
            HeaderIcon="{ui:FontIcon Glyph=&#xE722;}">
             <StackPanel>
-                <Slider x:Name="ResolutionSlider" Width="200" Minimum="1" Maximum="4" StepFrequency="1" SmallChange="1" />
+                <Slider x:Name="ResolutionSlider" Width="200" Minimum="1" Maximum="4" StepFrequency="1" SmallChange="1" ValueChanged="ResolutionSlider_ValueChanged"/>
+            </StackPanel>
+        </local:SettingsCard>
+
+        <!--Advanced Camera Resolution-->
+        <local:SettingsCard x:Name="AdvancedResolutionCard"
+           Header="Advanced Camera Resolution"
+           Description="Select the Active Resolution of the Camera Output."
+           HeaderIcon="{ui:FontIcon Glyph=&#xE722;}">
+            <StackPanel>
+                <Slider x:Name="ResolutionSlider2" Width="400" Minimum="1" Maximum="1920" StepFrequency="1" SmallChange="1" ValueChanged="ResolutionSlider_ValueChanged_1"/>
             </StackPanel>
         </local:SettingsCard>
 
@@ -57,7 +67,7 @@
            Description="Select the Active Framerate of the Camera Output."
            HeaderIcon="{ui:FontIcon Glyph=&#xEA79;}">
             <StackPanel>
-                <Slider x:Name="FramerateSlider" Width="200" Minimum="1" Maximum="60" StepFrequency="1" SmallChange="1" />
+                <Slider x:Name="FramerateSlider" Width="200" Minimum="1" Maximum="60" StepFrequency="1" SmallChange="1" ValueChanged="FramerateSlider_ValueChanged" />
             </StackPanel>
         </local:SettingsCard>
 

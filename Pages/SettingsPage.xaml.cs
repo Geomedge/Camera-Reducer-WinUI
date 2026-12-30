@@ -32,7 +32,7 @@ namespace Camera_Reducer.Pages
             private const string DefaultCameraID = "";
             private const string DefaultCameraName = "No Camera Selected";
             private const int DefaultBaseResolution = 0; // 0 = 1280x720, 1 = 1920x1080, 2 = 2560x1440, 3 = 3840x2160
-            private const int DefaultCameraResolution = 1; // 0 = 128x72, 1 = 192x108, 2 = 256x144, 3 = 384x216
+            private const int DefaultCameraResolution = 1; // 0 = 128x72, 1 = 192x108, 2 = 256x144, 3 = 384x216 (Please change this)
             private const int DefaultFramerate = 30;
 
             // Publically Readable Values

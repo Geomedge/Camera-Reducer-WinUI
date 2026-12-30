@@ -64,10 +64,10 @@
            HeaderIcon="{ui:FontIcon Glyph=&#xE722;}">
             <StackPanel>
                 <ComboBox x:Name="CameraResolutionCombo" SelectionChanged="ComboBoxCameraResolution_SelectionChanged" Width="150">
-                    <ComboBoxItem x:Name="Res720p2">1280x720</ComboBoxItem>
-                    <ComboBoxItem x:Name="Res1080p2">1920x1080</ComboBoxItem>
-                    <ComboBoxItem x:Name="Res1440p2">2560x1440</ComboBoxItem>
-                    <ComboBoxItem x:Name="Res2160p2">3840x2160</ComboBoxItem>
+                    <ComboBoxItem x:Name="Res720p2">128x72</ComboBoxItem>
+                    <ComboBoxItem x:Name="Res1080p2">192x108</ComboBoxItem>
+                    <ComboBoxItem x:Name="Res1440p2">256x144</ComboBoxItem>
+                    <ComboBoxItem x:Name="Res2160p2">384x216</ComboBoxItem>
                 </ComboBox>
             </StackPanel>
         </local:SettingsCard>
