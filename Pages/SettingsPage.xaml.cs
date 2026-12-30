@@ -1,14 +1,8 @@
-// Copyright (c) Microsoft Corporation.
-// Licensed under the MIT License.
-
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
 using Windows.ApplicationModel;
 using Windows.Storage;
 using Windows.System;
-
-// To learn more about WinUI, the WinUI project structure,
-// and more about our project templates, see: http://aka.ms/winui-project-info.
 
 namespace Camera_Reducer.Pages
 {
@@ -24,44 +18,50 @@ namespace Camera_Reducer.Pages
         {
             private readonly ApplicationDataContainer _local = ApplicationData.Current.LocalSettings;
             // Default Values
-            private static readonly int[] DefaultBaseResolution = { 1920, 1080 };
+            private const int DefaultBaseResolution = 0; // 0 = 1280x720, 1 = 1920x1080, 2 = 2560x1440, 3 = 3840x2160
+            private const int DefaultCameraResolution = 1; // 0 = 1280x720, 1 = 1920x1080, 2 = 2560x1440, 3 = 3840x2160
             private const int DefaultFramerate = 30;
 
             // Publically Readable Values
-            public int[]? BaseResolution { get; private set; }
-            public int? Framerate { get; private set; }
+            public int BaseResolution { get; private set; }
+            public int CameraResolution { get; private set; }
+            public int Framerate { get; private set; }
 
             // Global Access
             public static SettingData Current { get; } = new SettingData();
 
-            private SettingData()
-            {
-                // Load Settings
-                Load();
-            }
-
             //Load Saved Values
+            private SettingData() => Load();
             private void Load()
             {
-                BaseResolution = _local.Values["BaseResolution"] as int[] ?? DefaultBaseResolution;
+                BaseResolution = _local.Values["BaseResolution"] as int? ?? DefaultBaseResolution;
+                CameraResolution = _local.Values["CameraResolution"] as int? ?? DefaultCameraResolution;
                 Framerate = _local.Values["Framerate"] as int? ?? DefaultFramerate;
             }
 
             //Save Updated Values
-            public void Update(string key, object value)
+            public void Update(string key, int value)
             {
                 _local.Values[key] = value;
 
                 switch (key)
                 {
                     case "BaseResolution":
-                        BaseResolution = _local.Values["BaseResolution"] as int[] ?? DefaultBaseResolution; break;
+                        BaseResolution = value; break;
+                    case "CameraResolution":
+                        CameraResolution = value; break;
                     case "Framerate":
-                        Framerate = _local.Values["Framerate"] as int? ?? DefaultFramerate; break;
+                        Framerate = value; break;
                 }
             }
         }
 
+        private void Page_Loaded(object sender, RoutedEventArgs e)
+        {
+            BaseResolutionCombo.SelectedIndex = SettingData.Current.BaseResolution;
+            CameraResolutionCombo.SelectedIndex = SettingData.Current.CameraResolution;
+            FramerateSlider.Value = SettingData.Current.Framerate;
+        }
 
 
         // Base Resolution
@@ -71,23 +71,51 @@ namespace Camera_Reducer.Pages
             {
                 switch (selectedBaseResolution)
                 {
-                    case "Res720p":
-                        SettingData.Current.Update("BaseResolution", new int[] { 1280, 720 });
+                    case "1280x720":
+                        SettingData.Current.Update("BaseResolution", 0);
                         break;
-                    case "Res1080p":
-                        SettingData.Current.Update("BaseResolution", new int[] { 1920, 1080 });
+                    case "1920x1080":
+                        SettingData.Current.Update("BaseResolution", 1);
                         break;
-                    case "Res1440p":
-                        SettingData.Current.Update("BaseResolution", new int[] { 2560, 1440 });
+                    case "2560x1440":
+                        SettingData.Current.Update("BaseResolution", 2);
                         break;
-                    case "Res2160p":
-                        SettingData.Current.Update("BaseResolution", new int[] { 3840, 2160 });
+                    case "3840x2160":
+                        SettingData.Current.Update("BaseResolution", 3);
+                        break;
+                }
+            }    
+        }
+
+        // Camera Resolution
+        private void ComboBoxCameraResolution_SelectionChanged(object sender, SelectionChangedEventArgs e)
+        {
+            if (e?.AddedItems?.FirstOrDefault() is ComboBoxItem comboBoxItem && comboBoxItem.Content is string selectedBaseResolution)
+            {
+                switch (selectedBaseResolution)
+                {
+                    case "1280x720":
+                        SettingData.Current.Update("CameraResolution", 0);
+                        break;
+                    case "1920x1080":
+                        SettingData.Current.Update("CameraResolution", 1);
+                        break;
+                    case "2560x1440":
+                        SettingData.Current.Update("CameraResolution", 2);
+                        break;
+                    case "3840x2160":
+                        SettingData.Current.Update("CameraResolution", 3);
                         break;
                 }
             }
-               
         }
 
+    //FPS
+    private void FramerateSlider_ValueChanged(object sender, Microsoft.UI.Xaml.Controls.Primitives.RangeBaseValueChangedEventArgs e)
+        {
+            if (!FramerateSlider.IsLoaded) return; // Prevents the UI from sending in 1 before startup
+            SettingData.Current.Update("Framerate", (int)e.NewValue);
+        }
 
 
         // About Section
@@ -103,7 +131,7 @@ namespace Camera_Reducer.Pages
         private async void OpenIssueLink_Click(object sender, RoutedEventArgs e)
         {
             await Launcher.LaunchUriAsync(
-                new Uri("https://github.com/Geomedge/QR-Code-Generator/issues/new/choose")
+                new Uri("https://github.com/Geomedge/Camera-Reducer-WinUI/issues")
             );
         }
 

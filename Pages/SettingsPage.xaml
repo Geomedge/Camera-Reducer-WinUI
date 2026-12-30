@@ -8,7 +8,8 @@
     xmlns:controls="using:CommunityToolkit.WinUI.Controls"
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
     xmlns:ui="using:CommunityToolkit.WinUI"
-    mc:Ignorable="d">
+    mc:Ignorable="d"
+    Loaded="Page_Loaded">
 
     <StackPanel Padding="24,16,24,16">
         <Grid RowSpacing="24">
@@ -21,18 +22,37 @@
 
         <!--Appearance & Behaviour Panel-->
         <TextBlock Margin="0,10,0,5" Style="{StaticResource BodyStrongTextBlockStyle}">Appearance &amp; Behaviour</TextBlock>
-        
+
+        <!--Default Camera-->
+        <local:SettingsExpander x:Name="CameraDropdownCard"
+            VerticalAlignment="Top"
+            Header="Default Camera"
+            Description="Select Dropdown to Select Default Camera"
+            HeaderIcon="{ui:FontIcon Glyph=&#xE701;}">
+            
+            <local:SettingsExpander.Items>
+                <local:SettingsCard Header="Select Default Camera">
+                </local:SettingsCard>
+
+                <local:SettingsCard Header="{}">
+                    <TextBox PlaceholderText="" Width="300"/>
+                </local:SettingsCard>
+
+            </local:SettingsExpander.Items>
+        </local:SettingsExpander>
+
+
         <!--Default Base Resolution-->
-        <local:SettingsCard x:Name="settingsCard"
+        <local:SettingsCard x:Name="settingsCard1"
            Header="Default Base Resolution"
            Description="Select the Default Resolution of the Base Window."
            HeaderIcon="{ui:FontIcon Glyph=&#xE799;}">
             <StackPanel>
-                <ComboBox SelectedIndex="0" SelectionChanged="ComboBoxBaseResolution_SelectionChanged" Width="150">
-                    <ComboBoxItem x:Name="Res720p">1280x720</ComboBoxItem>
-                    <ComboBoxItem x:Name="Res1080p">1920x1080</ComboBoxItem>
-                    <ComboBoxItem x:Name="Res1440p">2560x1440</ComboBoxItem>
-                    <ComboBoxItem x:Name="Res2160p">3840x2160</ComboBoxItem>
+                <ComboBox x:Name="BaseResolutionCombo" SelectionChanged="ComboBoxBaseResolution_SelectionChanged" Width="150">
+                    <ComboBoxItem>1280x720</ComboBoxItem>
+                    <ComboBoxItem>1920x1080</ComboBoxItem>
+                    <ComboBoxItem>2560x1440</ComboBoxItem>
+                    <ComboBoxItem>3840x2160</ComboBoxItem>
                 </ComboBox>
             </StackPanel>
         </local:SettingsCard>
@@ -43,7 +63,7 @@
            Description="Select the Default Resolution of the Camera Output."
            HeaderIcon="{ui:FontIcon Glyph=&#xE722;}">
             <StackPanel>
-                <ComboBox SelectedIndex="0" SelectionChanged="ComboBoxBaseResolution_SelectionChanged" Width="150">
+                <ComboBox x:Name="CameraResolutionCombo" SelectionChanged="ComboBoxCameraResolution_SelectionChanged" Width="150">
                     <ComboBoxItem x:Name="Res720p2">1280x720</ComboBoxItem>
                     <ComboBoxItem x:Name="Res1080p2">1920x1080</ComboBoxItem>
                     <ComboBoxItem x:Name="Res1440p2">2560x1440</ComboBoxItem>
@@ -52,13 +72,13 @@
             </StackPanel>
         </local:SettingsCard>
 
-        <!--Default Camera Resolution-->
+        <!--Default Camera Framerate-->
         <local:SettingsCard x:Name="settingsCard3"
            Header="Default Camera Framerate"
            Description="Select the Default Framerate of the Camera Output."
            HeaderIcon="{ui:FontIcon Glyph=&#xEA79;}">
             <StackPanel>
-                <Slider Width="200" Minimum="1" Maximum="60" StepFrequency="1" SmallChange="1" Value="100" />
+                <Slider x:Name="FramerateSlider" ValueChanged="FramerateSlider_ValueChanged" Width="200" Minimum="1" Maximum="60" StepFrequency="1" SmallChange="1" />
             </StackPanel>
         </local:SettingsCard>
 
