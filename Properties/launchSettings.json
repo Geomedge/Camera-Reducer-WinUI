@@ -1,0 +1,10 @@
+{
+  "profiles": {
+    "Camera Reducer (Package)": {
+      "commandName": "MsixPackage"
+    },
+    "Camera Reducer (Unpackaged)": {
+      "commandName": "Project"
+    }
+  }
+}
