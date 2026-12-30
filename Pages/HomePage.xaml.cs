@@ -22,17 +22,20 @@ namespace Camera_Reducer.Pages
 
         int[] ArrXCamRes = { 128, 192, 256, 384 };
         int[] ArrYCamRes = { 72, 108, 144, 216 }; 
+        bool threadStarted = false;
+        
 
-        private void InitializeElements()
-        {
-            ResolutionSlider.Value = SettingsPage.SettingData.Current.CameraResolution;
-            FramerateSlider.Value = SettingsPage.SettingData.Current.Framerate;
-            AdvancedResolutionCard.Visibility = Visibility.Collapsed;
-            HomePageTextBlock.Text = $"Current Camera Selected: {SettingsPage.SettingData.Current.CameraName}";
-        }
+         private void InitializeElements()
+            {
+                ResolutionSlider.Value = SettingsPage.SettingData.Current.CameraResolution;
+                FramerateSlider.Value = SettingsPage.SettingData.Current.Framerate;
+                AdvancedResolutionCard.Visibility = Visibility.Collapsed;
+                HomePageTextBlock.Text = $"Current Camera Selected: {SettingsPage.SettingData.Current.CameraName}";
+            }
 
-        public void StartCamera()
+        public void StartCamera(CancellationToken token)
         {
+            threadStarted = true;
             int[] ArrXBaseRes = { 1280, 1920, 2560, 3840 };
             int[] ArrYBaseRes = { 720, 1080, 1440, 2160 };
             int XBaseRes = ArrXBaseRes[SettingsPage.SettingData.Current.BaseResolution];
@@ -63,17 +66,22 @@ namespace Camera_Reducer.Pages
                 using var frame = new Mat();
                 using var smallFrame = new Mat();
 
-                while (true)
+                try
                 {
-                    capture.Read(frame);
-                    resizeFrame(frame, smallFrame, cameraResolution[0], cameraResolution[1]);
-                    frameRate(smallFrame, fps);
-                    window.ShowImage(smallFrame);
+                    while (!token.IsCancellationRequested)
+                    {
+                        capture.Read(frame);
+                        resizeFrame(frame, smallFrame, cameraResolution[0], cameraResolution[1]);
+                        frameRate(smallFrame, fps);
+                        window.ShowImage(smallFrame);
 
-
-                    int key = Cv2.WaitKey(1000/fps);
-                    if (key == 27 || window.IsDisposed)
-                        break;
+                    }
+                }
+                finally
+                {
+                    if (!window.IsDisposed)
+                        window.Close();
+                    Cv2.DestroyAllWindows();
                 }
 
                 static void frameRate(Mat frame, int fps)
@@ -119,10 +127,33 @@ namespace Camera_Reducer.Pages
             }
         }
 
+        private CancellationTokenSource? _cts;
+        private Thread? _cameraThread;
+        private bool _threadStarted;
+
         private void ToggleCameraButton_Click(object sender, RoutedEventArgs e)
         {
-            Thread t = new Thread(new ThreadStart(StartCamera));
-            t.Start();
+            if (!_threadStarted)
+            {
+                _cts = new CancellationTokenSource();
+                var token = _cts.Token;
+                _cameraThread = new Thread(() => StartCamera(token));
+                _cameraThread.Start();
+                _threadStarted = true;
+                ToggleCameraButton.Content = "Stop Camera";
+            }
+            else
+            {
+                _threadStarted = false;
+
+                _cts?.Cancel();
+                _cameraThread?.Join();
+
+                _cts?.Dispose();
+                _cts = null;
+                _cameraThread = null;
+                ToggleCameraButton.Content = "Start Camera";
+            }
         }
 
         private void FramerateSlider_ValueChanged(object sender, Microsoft.UI.Xaml.Controls.Primitives.RangeBaseValueChangedEventArgs e)
