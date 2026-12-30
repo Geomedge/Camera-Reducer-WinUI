@@ -22,7 +22,6 @@ namespace Camera_Reducer.Pages
 
         int[] ArrXCamRes = { 128, 192, 256, 384 };
         int[] ArrYCamRes = { 72, 108, 144, 216 }; 
-        bool threadStarted = false;
         
 
          private void InitializeElements()
@@ -35,7 +34,6 @@ namespace Camera_Reducer.Pages
 
         public void StartCamera(CancellationToken token)
         {
-            threadStarted = true;
             int[] ArrXBaseRes = { 1280, 1920, 2560, 3840 };
             int[] ArrYBaseRes = { 720, 1080, 1440, 2160 };
             int XBaseRes = ArrXBaseRes[SettingsPage.SettingData.Current.BaseResolution];

@@ -7,18 +7,19 @@
   xmlns:uap10="http://schemas.microsoft.com/appx/manifest/uap/windows10/10"
   xmlns:rescap="http://schemas.microsoft.com/appx/manifest/foundation/windows10/restrictedcapabilities"
   xmlns:systemai="http://schemas.microsoft.com/appx/manifest/systemai/windows10"
-  IgnorableNamespaces="uap uap10 rescap systemai">
+  xmlns:uap18="http://schemas.microsoft.com/appx/manifest/uap/windows10/18"
+  IgnorableNamespaces="uap uap10 rescap systemai uap18">
 
   <Identity
     Name="b82f4826-5ac2-4ece-a8bf-7dec1d870e89"
-    Publisher="CN=wiecz"
+    Publisher="CN=6E091585-6C35-43BD-B77E-F02839628F14"
     Version="1.0.0.0" />
 
   <mp:PhoneIdentity PhoneProductId="b82f4826-5ac2-4ece-a8bf-7dec1d870e89" PhonePublisherId="00000000-0000-0000-0000-000000000000"/>
 
   <Properties>
     <DisplayName>Camera Reducer</DisplayName>
-    <PublisherDisplayName>wiecz</PublisherDisplayName>
+    <PublisherDisplayName>Geomedge</PublisherDisplayName>
     <Logo>Assets\StoreLogo.png</Logo>
     <uap10:PackageIntegrity>
       <uap10:Content Enforcement="on"/>
@@ -37,15 +38,17 @@
   <Applications>
     <Application Id="App"
       Executable="$targetnametoken$.exe"
-      EntryPoint="$targetentrypoint$">
+      EntryPoint="$targetentrypoint$" uap18:TrustLevel="mediumIL" uap18:RuntimeBehavior="packagedClassicApp">
       <uap:VisualElements
         DisplayName="Camera Reducer"
-        Description="Camera Reducer"
+        Description="Camera Reducer is a program that allows you to customise the resolution and framerate of your webcam. Requires a program like OBS to capture the window currently."
         BackgroundColor="transparent"
         Square150x150Logo="Assets\Square150x150Logo.png"
         Square44x44Logo="Assets\Square44x44Logo.png">
-        <uap:DefaultTile Wide310x150Logo="Assets\Wide310x150Logo.png" />
+        <uap:DefaultTile Wide310x150Logo="Assets\Wide310x150Logo.png"  Square71x71Logo="Assets\SmallTile.png" Square310x310Logo="Assets\LargeTile.png"/>
         <uap:SplashScreen Image="Assets\SplashScreen.png" />
+        <uap:InitialRotationPreference>
+          <uap:Rotation Preference="landscape"/></uap:InitialRotationPreference>
       </uap:VisualElements>
     </Application>
   </Applications>
@@ -53,5 +56,6 @@
   <Capabilities>
     <rescap:Capability Name="runFullTrust" />
     <systemai:Capability Name="systemAIModels"/>
+    <DeviceCapability Name="webcam"/>
   </Capabilities>
 </Package>
