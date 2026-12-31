@@ -81,6 +81,16 @@
                 <Slider x:Name="FramerateSlider" ValueChanged="FramerateSlider_ValueChanged" Width="200" Minimum="1" Maximum="60" StepFrequency="1" SmallChange="1" />
             </StackPanel>
         </local:SettingsCard>
+        
+        <!--Advanced Mode On By Default Setting-->
+        <local:SettingsCard x:Name="settingsCard4"
+           Header="Use Custom Resolution Values By Default"
+           Description="Use Custom Resolution Values. Allows to use the Advanced Mode settings upon startup."
+           >
+            <StackPanel>
+                <ToggleSwitch AutomationProperties.Name="simple ToggleSwitch" x:Name="CustomResolutionToggle" Toggled="CustomResolutionToggle_Toggled"/>
+            </StackPanel>
+        </local:SettingsCard>
 
 
         <!--ABOUT Panel-->

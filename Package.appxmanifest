@@ -11,11 +11,11 @@
   IgnorableNamespaces="uap uap10 rescap systemai uap18">
 
   <Identity
-    Name="b82f4826-5ac2-4ece-a8bf-7dec1d870e89"
+    Name="Geomedge.CameraReducer"
     Publisher="CN=6E091585-6C35-43BD-B77E-F02839628F14"
     Version="1.0.0.0" />
 
-  <mp:PhoneIdentity PhoneProductId="b82f4826-5ac2-4ece-a8bf-7dec1d870e89" PhonePublisherId="00000000-0000-0000-0000-000000000000"/>
+  <mp:PhoneIdentity PhoneProductId="00f52f6e-5441-492e-a364-af3ec0047c08" PhonePublisherId="00000000-0000-0000-0000-000000000000"/>
 
   <Properties>
     <DisplayName>Camera Reducer</DisplayName>

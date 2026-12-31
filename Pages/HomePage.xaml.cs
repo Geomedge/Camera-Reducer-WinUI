@@ -30,6 +30,7 @@ namespace Camera_Reducer.Pages
                 FramerateSlider.Value = SettingsPage.SettingData.Current.Framerate;
                 AdvancedResolutionCard.Visibility = Visibility.Collapsed;
                 HomePageTextBlock.Text = $"Current Camera Selected: {SettingsPage.SettingData.Current.CameraName}";
+                CustomResolutionToggle.IsOn = SettingsPage.SettingData.Current.AdvancedMode;
             }
 
         public void StartCamera(CancellationToken token)
@@ -100,12 +101,14 @@ namespace Camera_Reducer.Pages
             if (DefaultOptionsToggle.IsOn)
             {
                 ResolutionSlider.IsEnabled = false;
+                ResolutionSlider2.IsEnabled = false;
                 FramerateSlider.IsEnabled = false;
                 CustomResolutionToggle.IsEnabled = false;
             }
             else
             {
                 ResolutionSlider.IsEnabled = true;
+                ResolutionSlider2.IsEnabled = true;
                 FramerateSlider.IsEnabled = true;
                 CustomResolutionToggle.IsEnabled = true;
             }

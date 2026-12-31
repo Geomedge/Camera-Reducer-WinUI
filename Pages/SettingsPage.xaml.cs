@@ -20,6 +20,7 @@ namespace Camera_Reducer.Pages
         private async void SettingsPage_Loaded(object sender, RoutedEventArgs e)
         {
             this.Loaded -= SettingsPage_Loaded;
+            CustomResolutionToggle.IsOn = SettingData.Current.AdvancedMode;
             await PopulateCameraCard();
         }
 
@@ -34,6 +35,7 @@ namespace Camera_Reducer.Pages
             private const int DefaultBaseResolution = 0; // 0 = 1280x720, 1 = 1920x1080, 2 = 2560x1440, 3 = 3840x2160
             private const int DefaultCameraResolution = 1; // 0 = 128x72, 1 = 192x108, 2 = 256x144, 3 = 384x216 (Please change this)
             private const int DefaultFramerate = 30;
+            private const bool DefaultAdvancedMode = false;
 
             // Publically Readable Values
             public int Camera { get; private set; }
@@ -42,7 +44,7 @@ namespace Camera_Reducer.Pages
             public int BaseResolution { get; private set; }
             public int CameraResolution { get; private set; }
             public int Framerate { get; private set; }
-
+            public bool AdvancedMode { get; private set; }
 
             // Global Access
             public static SettingData Current { get; } = new SettingData();
@@ -57,6 +59,7 @@ namespace Camera_Reducer.Pages
                 Camera = _local.Values["Camera"] as int? ?? DefaultCamera;
                 CameraID = _local.Values["CameraID"] as string ?? DefaultCameraID;
                 CameraName = _local.Values["CameraName"] as string ?? DefaultCameraName;
+                AdvancedMode = _local.Values["AdvancedMode"] as bool? ?? DefaultAdvancedMode;
             }
 
             //Save Updated Values
@@ -76,6 +79,8 @@ namespace Camera_Reducer.Pages
                         CameraResolution = (int)value; break;
                     case "Framerate":
                         Framerate = (int)value; break;
+                    case "AdvancedMode":
+                        AdvancedMode = (bool)value; break;
                 }
             }
         }
@@ -224,5 +229,18 @@ namespace Camera_Reducer.Pages
             );
         }
 
+        // Custom Resolution Toggle
+        private void CustomResolutionToggle_Toggled(object sender, RoutedEventArgs e)
+        {
+            if (CustomResolutionToggle.IsOn)
+            {
+                SettingData.Current.Update("AdvancedMode", true);
+
+            }
+            else
+            {
+                SettingData.Current.Update("AdvancedMode", false);
+            }
+        }
     }
 }
